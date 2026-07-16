@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Websuite Class</title>
+<meta name="description" content="Kelas online yang mengajarkan cara membuat landing page dan website dengan AI. Materi lengkap dari riset, copywriting, desain, hingga publish.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Websuite Class">
+<meta property="og:description" content="Kelas online yang mengajarkan cara membuat landing page dan website dengan AI. Materi lengkap dari riset, copywriting, desain, hingga publish.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Websuite Class">
+<meta name="twitter:description" content="Kelas online yang mengajarkan cara membuat landing page dan website dengan AI. Materi lengkap dari riset, copywriting, desain, hingga publish.">
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --color-primary: #0066FF;
+      --color-primary-dark: #0050C4;
+      --color-secondary: #1E293B;
+      --color-bg: #0F172A;
+      --color-surface: #020617;
+      --color-muted: #64748B;
+      --color-border: #1E293B;
+      --color-accent: #22C55E;
+      --color-danger: #F97316;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.35);
+      --shadow-subtle: 0 10px 30px rgba(15, 23, 42, 0.25);
+      --transition-fast: 180ms ease-out;
+      --transition-med: 260ms cubic-bezier(0.19, 1, 0.22, 1);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1d4ed8 0, #020617 48%, #000 100%);
+      color: #e5e7eb;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-price-pill {
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), #22C55E);
+      color: #0b1120;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: #22C55E;
+      color: #022c22;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background: #16a34a;
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(96, 165, 250, 0.6);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.25), rgba(15, 23, 42, 0.8));
+      color: #dbeafe;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Hero (Attention + Interest) */
+    #hero {
+      padding: 2.6rem 0 2.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-headline {
+      font-size: 1.95rem;
+      line-height: 1.2;
+      margin: 0 0 0.8rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-headline span.highlight {
+      color: #bfdbfe;
+    }
+
+    .hero-subheadline {
+      font-size: 0.97rem;
+      color: var(--color-muted);
+      max-width: 34rem;
+      line-height: 1.6;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.78rem;
+      color: #cbd5f5;
+    }
+
+    .hero-metric-pill strong {
+      color: #e5e7eb;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-cta-note {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    .hero-cta-note strong {
+      color: #e5e7eb;
+    }
+
+    .hero-checklist {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr);
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .hero-check-item {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .hero-check-icon {
+      margin-top: 0.12rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #4ade80;
+    }
+
+    .hero-right {
+      position: relative;
+      padding: 1.1rem;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-right-tag {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-board {
+      border-radius: 12px;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.85rem 0.8rem 0.85rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .board-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #93c5fd;
+    }
+
+    .board-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .board-chip {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .board-seq {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .board-seq-step {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: 0.72rem;
+      color: #e5e7eb;
+    }
+
+    .board-seq-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #a5b4fc;
+    }
+
+    .board-mini-tag {
+      font-size: 0.7rem;
+      margin-top: 0.2rem;
+      color: var(--color-muted);
+    }
+
+    .board-price-box {
+      margin-top: 0.15rem;
+      border-radius: 10px;
+      padding: 0.7rem 0.75rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .price-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .price-normal {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      text-decoration: line-through;
+    }
+
+    .price-promo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .price-promo span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-left: 0.1rem;
+    }
+
+    .price-badge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      white-space: nowrap;
+    }
+
+    .price-note {
+      font-size: 0.72rem;
+      color: var(--color-muted);
+    }
+
+    .price-note strong {
+      color: #e5e7eb;
+    }
+
+    .price-deadline {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      color: #fed7aa;
+    }
+
+    .dot-orange {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #fb923c;
+      box-shadow: 0 0 0 4px rgba(248, 153, 79, 0.3);
+    }
+
+    .whatsapp-note {
+      font-size: 0.72rem;
+      color: var(--color-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Problem / Interest */
+    #problem {
+      padding: 1.2rem 0 0.6rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #93c5fd;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      margin: 0 0 0.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtext {
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      max-width: 34rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr);
+      gap: 1.1rem;
+    }
+
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .problem-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .problem-emoji {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .problem-item strong {
+      color: #e5e7eb;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .problem-aside {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 0.85rem 0.9rem;
+    }
+
+    .problem-aside strong {
+      color: #e5e7eb;
+    }
+
+    /* Solution / Desire intro */
+    #solution {
+      padding: 1.4rem 0 1rem;
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .solution-copy {
+      font-size: 0.94rem;
+      color: var(--color-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      line-height: 1.7;
+    }
+
+    .solution-copy strong {
+      color: #e5e7eb;
+    }
+
+    .solution-highlight-box {
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.12), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      padding: 0.9rem 0.95rem;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .solution-highlight-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #bbf7d0;
+    }
+
+    .solution-future {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      margin-top: 0.2rem;
+    }
+
+    .solution-future ul {
+      margin: 0.4rem 0 0.1rem;
+      padding-left: 1.2rem;
+    }
+
+    .solution-future li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Features / Desire detail */
+    #features {
+      padding: 1.3rem 0 1.1rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+
+    .feature-heading-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-pill-text {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      max-width: 28rem;
+    }
+
+    .feature-card {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.93);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 0.95rem 0.95rem 0.9rem;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .feature-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .feature-tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      color: #dbeafe;
+      background: rgba(15, 23, 42, 0.9);
+      white-space: nowrap;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+    }
+
+    .feature-benefit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.1rem 0 0;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .feature-benefit-list li strong {
+      color: #e5e7eb;
+    }
+
+    /* Pricing (Desire + Action primer) */
+    #pricing {
+      padding: 1.2rem 0 1.2rem;
+    }
+
+    .pricing-wrap {
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.25), rgba(15, 23, 42, 0.97));
+      border: 1px solid rgba(129, 140, 248, 0.7);
+      padding: 1.1rem 1.05rem 1rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr);
+      gap: 0.9rem;
+    }
+
+    .pricing-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .pricing-title {
+      font-size: 1.05rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .pricing-body {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      max-width: 30rem;
+    }
+
+    .pricing-includes {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .pricing-include-item {
+      display: flex;
+      gap: 0.45rem;
+      align-items: flex-start;
+    }
+
+    .pricing-include-icon {
+      margin-top: 0.12rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.15);
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #c7d2fe;
+    }
+
+    .pricing-right {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 0.9rem 0.95rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .pricing-tag {
+      font-size: 0.8rem;
+      color: #cae4ff;
+    }
+
+    .pricing-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .pricing-numbers {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-normal {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      text-decoration: line-through;
+    }
+
+    .pricing-promo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .pricing-promo span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-left: 0.1rem;
+    }
+
+    .pricing-discount-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(248, 153, 79, 0.1);
+      color: #fed7aa;
+      font-size: 0.8rem;
+      border: 1px solid rgba(248, 153, 79, 0.8);
+    }
+
+    .pricing-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pricing-sec-note {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    /* Testimonials / Conviction */
+    #testimonials {
+      padding: 1.2rem 0 1rem;
+    }
+
+    .testimonials-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr);
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .proof-note {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      max-width: 30rem;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    .stat-pill {
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    .stat-pill strong {
+      color: #e5e7eb;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.8rem;
+    }
+
+    .testimonial-card {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.85rem 0.9rem 0.8rem;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .testimonial-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .testimonial-name-role {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .testimonial-role {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .testimonial-badge {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.12);
+      white-space: nowrap;
+    }
+
+    .testimonial-placeholder {
+      font-size: 0.8rem;
+      color: #fb7185;
+      margin-top: 0.4rem;
+    }
+
+    /* Guarantee / Conviction */
+    #guarantee {
+      padding: 1.1rem 0 1.1rem;
+    }
+
+    .guarantee-card {
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), rgba(15, 23, 42, 0.97));
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      padding: 0.95rem 0.95rem 0.9rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr);
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .guarantee-heading {
+      font-size: 1rem;
+      margin: 0 0 0.3rem;
+      color: #bbf7d0;
+    }
+
+    .guarantee-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(34, 197, 94, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #4ade80;
+      margin-bottom: 0.3rem;
+    }
+
+    .guarantee-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.1rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .guarantee-list li strong {
+      color: #e5e7eb;
+    }
+
+    .guarantee-note {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Final CTA / Action */
+    #cta-final {
+      padding: 1.1rem 0 1.6rem;
+    }
+
+    .cta-final-card {
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.5), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(59, 130, 246, 0.9);
+      padding: 1rem 1rem 1.05rem;
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr);
+      gap: 0.9rem;
+    }
+
+    .cta-final-heading {
+      font-size: 1.35rem;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-final-sub {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      margin-bottom: 0.45rem;
+    }
+
+    .cta-final-benefits {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .cta-final-benefits span {
+      display: flex;
+      gap: 0.4rem;
+      align-items: flex-start;
+    }
+
+    .cta-final-bullet {
+      margin-top: 0.12rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(191, 219, 254, 0.8);
+    }
+
+    .cta-final-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .cta-final-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .cta-final-note {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .cta-final-mini {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .cta-price-inline {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(30, 64, 175, 0.6);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.98), #020617 60%);
+      padding: 1.1rem 0 1.2rem;
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr);
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-link {
+      color: var(--color-muted);
+    }
+
+    .footer-right {
+      text-align: left;
+    }
+
+    .footer-wa {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    .footer-wa a {
+      color: #bfdbfe;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    .divider-line {
+      height: 1px;
+      background: radial-gradient(circle at center, rgba(148, 163, 184, 0.65), transparent 70%);
+      margin: 0.9rem 0 0.8rem;
+    }
+
+    /* Scroll reveal */
+    [data-animate] {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--transition-med), transform var(--transition-med);
+    }
+
+    .reduced-motion [data-animate] {
+      transition: none;
+    }
+
+    [data-animate="fade-up"] {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    [data-animate="fade-in"] {
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    [data-animate].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+      #hero {
+        padding: 3rem 0 2.6rem;
+      }
+
+      .hero-headline {
+        font-size: 2.25rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        gap: 1.7rem;
+      }
+
+      .hero-checklist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .problem-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+        gap: 1.3rem;
+      }
+
+      .solution-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pricing-wrap {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.05fr);
+        gap: 1.1rem;
+      }
+
+      .testimonials-wrapper {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      }
+
+      .guarantee-card {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+      }
+
+      .cta-final-card {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        align-items: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      }
+
+      .nav-price-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        font-size: 0.78rem;
+        color: var(--color-muted);
+      }
+
+      .nav-price-pill strong {
+        color: #e5e7eb;
+      }
+
+      .cta-final-card {
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        padding: 0.95rem 0;
+      }
+
+      .hero-headline {
+        font-size: 2.55rem;
+      }
+
+      .section-heading {
+        font-size: 1.4rem;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-right {
+        padding: 1.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reduced-motion * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <a href="#hero" class="logo" aria-label="AI Websuite Class">
+            <img src="https://convertri.imgix.net/91fff2a5-ef8b-11e8-bb43-0602f87a6cd8%2Fff009ac2f63f2b1a3f4457f6ad1d7e975a29ee46%2F11.png" alt="Logo AI Websuite Class">
+          </a>
+          <div class="brand-text">
+            <div class="brand-name">AI Websuite Class</div>
+            <div class="brand-tagline">Workflow AI end-to-end untuk digital marketer</div>
+          </div>
+        </div>
+        <div class="nav-cta">
+          <div class="nav-price-pill">
+            <span>Diskon hari ini:</span>
+            <strong>Rp 299.000</strong>
+          </div>
+          <a href="#cta-final" class="btn btn-primary">
+            <span>Klaim Diskon & Akses Kelas</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Attention + Interest -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left" data-animate="fade-up">
+            <div class="hero-eyebrow">
+              <div class="badge">
+                <span class="badge-dot"></span>
+                <span>Workflow AI end-to-end untuk digital marketer Indonesia</span>
+              </div>
+              <span style="font-size:0.78rem;color:#fed7aa;">Diskon launching | Akses penuh seumur hidup</span>
+            </div>
+            <h1 id="hero-heading" class="hero-headline">
+              Bangun Landing Page Berbayar dalam <span class="highlight">3 Jam</span><br>
+              dengan Workflow AI yang <span class="highlight">Sudah Terbukti</span>
+            </h1>
+            <p class="hero-subheadline">
+              AI Websuite Class adalah e-course online untuk digital marketer, freelancer, dan pebisnis online
+              yang ingin bikin landing page dan website rapi, terukur, dan siap scale — tanpa harus jago desain
+              atau ngoding manual berjam-jam.
+            </p>
+
+            <div class="hero-metrics" aria-label="Highlight kelas">
+              <div class="hero-metric-pill">
+                <strong>E-course intensif</strong>
+                <span>— riset, copy, desain, publish dengan AI</span>
+              </div>
+              <div class="hero-metric-pill">
+                <strong>Workflow repeatable</strong>
+                <span>— sekali belajar, bisa dipakai ke semua campaign</span>
+              </div>
+            </div>
+
+            <div class="hero-cta">
+              <div class="hero-cta-buttons">
+                <a href="#pricing" class="btn btn-primary">
+                  <span>Ya, Saya Mau Bangun Landing Page Pakai AI</span>
+                </a>
+                <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20tanya%20tentang%20AI%20Websuite%20Class" class="btn btn-whatsapp">
+                  <span class="btn-whatsapp-icon">WA</span>
+                  <span>Tanyakan Dulu via WhatsApp</span>
+                </a>
+              </div>
+              <div class="hero-cta-note">
+                <strong>Klik tombol biru</strong> untuk lihat detail paket & bonus,
+                atau <strong>chat via WhatsApp</strong> kalau masih butuh sparring sebelum join.
+              </div>
+            </div>
+
+            <div class="hero-checklist" aria-label="Untuk siapa kelas ini">
+              <div class="hero-check-item">
+                <div class="hero-check-icon">✓</div>
+                <div>
+                  <strong>Digital marketer yang pegang banyak campaign</strong>
+                  <div>Butuh cara bikin landing page cepat tanpa mengorbankan data & struktur copy.</div>
+                </div>
+              </div>
+              <div class="hero-check-item">
+                <div class="hero-check-icon">✓</div>
+                <div>
+                  <strong>Freelancer yang mau naikin value project</strong>
+                  <div>Bukan cuma jual jasa desain, tapi paket lengkap: riset → copy → layout → publish.</div>
+                </div>
+              </div>
+              <div class="hero-check-item">
+                <div class="hero-check-icon">✓</div>
+                <div>
+                  <strong>Pemilik bisnis online yang capek landing page sepi</strong>
+                  <div>Ingin ngerti apa yang actually bikin halaman jualan convert, bukan sekadar “tampilan keren”.</div>
+                </div>
+              </div>
+              <div class="hero-check-item">
+                <div class="hero-check-icon">✓</div>
+                <div>
+                  <strong>Marketer yang sudah pakai AI, tapi output-nya masih acak</strong>
+                  <div>Perlu workflow yang jelas: mulai dari prompt, struktur, sampai eksekusi layout.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-right" aria-label="Ringkasan kelas" data-animate="fade-up">
+            <div class="hero-right-tag">Ringkasan AI Websuite Class</div>
+            <div class="hero-board">
+              <div class="board-col">
+                <div class="board-label">Yang akan kamu bangun di kelas ini</div>
+                <div class="board-chip-row">
+                  <span class="board-chip">Landing page jualan</span>
+                  <span class="board-chip">Mini website brand</span>
+                  <span class="board-chip">Template prompt reusable</span>
+                </div>
+                <div class="board-seq">
+                  <div class="board-seq-step">
+                    <span class="board-seq-badge">1</span>
+                    <span>Riset audiens & offer dengan AI (tanpa berhenti di data mentah).</span>
+                  </div>
+                  <div class="board-seq-step">
+                    <span class="board-seq-badge">2</span>
+                    <span>Generate outline & copy landing page yang rapi dan logis.</span>
+                  </div>
+                  <div class="board-seq-step">
+                    <span class="board-seq-badge">3</span>
+                    <span>Desain layout & publish halaman ke web builder pilihan.</span>
+                  </div>
+                </div>
+                <div class="board-mini-tag">Bukan cuma “main-main sama AI”, tapi workflow kerja nyata yang bisa kamu pakai ulang ke setiap project.</div>
+              </div>
+              <div class="board-col">
+                <div class="board-label">Investasi hari ini</div>
+                <div class="board-price-box" aria-label="Informasi harga">
+                  <div class="price-row">
+                    <div class="price-main">
+                      <span class="price-normal">Normal: Rp 999.000</span>
+                      <span class="price-promo">Rp 299.000<span>/ sekali bayar</span></span>
+                    </div>
+                    <span class="price-badge">Hemat Rp 700.000</span>
+                  </div>
+                  <div class="price-note">
+                    <strong>Lifetime access</strong> ke LMS → bisa diulang kapan saja + dapat update materi tanpa biaya tambahan.
+                  </div>
+                  <div class="price-deadline">
+                    <span class="dot-orange"></span>
+                    <span>Harga promo berlaku selama launch batch ini saja.</span>
+                  </div>
+                </div>
+                <div style="margin-top:0.6rem;">
+                  <a href="#cta-final" class="btn btn-primary" style="width:100%;justify-content:center;">
+                    <span>Amankan Akses AI Websuite Class Sekarang</span>
+                  </a>
+                  <div class="whatsapp-note">
+                    Masih ragu? <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20tanya%20dulu%20sebelum%20join%20AI%20Websuite%20Class" style="color:#bfdbfe;text-decoration:underline;text-decoration-style:dotted;">Tanya dulu via WhatsApp</a>, jelaskan kondisi kamu sekarang, kita bantu cocokin.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem / Interest -->
+    <section id="problem" aria-labelledby="problem-heading">
+      <div class="container">
+        <p class="section-label">A — Interest</p>
+        <h2 id="problem-heading" class="section-heading">Landing Page Kamu Sudah Cantik, tapi Angka Tetap Biasa Saja?</h2>
+        <p class="section-subtext">
+          Kamu sudah ngiklan, sudah coba AI, sudah beli template. Tapi setiap kali bikin landing page baru,
+          rasanya selalu mulai dari nol lagi. Hasil nggak konsisten, dan ujungnya banyak waktu habis di hal teknis.
+        </p>
+
+        <div class="problem-grid">
+          <div class="problem-list" data-animate="fade-up">
+            <div class="problem-item">
+              <div class="problem-emoji">💸</div>
+              <div>
+                <strong>Budget iklan lari, tapi form tetap sepi</strong>
+                <div>
+                  Klik sudah ada, trafik masuk, tapi yang isi form atau checkout bisa dihitung jari.
+                  Kamu mulai nebak-nebak: copy-nya yang salah, desainnya, atau justru offer-nya?
+                </div>
+              </div>
+            </div>
+
+            <div class="problem-item">
+              <div class="problem-emoji">🧱</div>
+              <div>
+                <strong>AI sudah dipakai, tapi output masih “acak-acakan”</strong>
+                <div>
+                  Prompt sudah panjang, tapi hasilnya tetap paragraf generik yang nggak nyambung dengan funnel kamu.
+                  Ujung-ujungnya kamu edit manual satu-satu — makan waktu yang seharusnya bisa dipakai buat scale campaign.
+                </div>
+              </div>
+            </div>
+
+            <div class="problem-item">
+              <div class="problem-emoji">🧩</div>
+              <div>
+                <strong>Desain dan teks nggak pernah benar-benar nyatu</strong>
+                <div>
+                  Copywriter nulis sendiri, designer layout sendiri, developer pegang domain sendiri.
+                  Hasilnya landing page berasa “tempelan” — nggak ada alur cerita jelas dari hero sampai CTA.
+                </div>
+              </div>
+            </div>
+
+            <div class="problem-item">
+              <div class="problem-emoji">⏱</div>
+              <div>
+                <strong>Setiap project serasa project baru lagi</strong>
+                <div>
+                  Tidak ada sistem. Setiap landing page dibuat dengan cara yang berbeda, tools berbeda,
+                  dan cara briefing yang berubah-ubah. Capek konteks switching terus, dan sulit delegasi ke tim.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="problem-aside" data-animate="fade-up" aria-label="Inti masalah">
+            <strong>Masalah utamanya bukan di AI, tapi di workflow-mu.</strong><br><br>
+            Tanpa workflow yang jelas, AI hanya menambah noise: banyak ide, banyak versi copy,
+            tapi tidak ada struktur yang mengikat semuanya ke satu tujuan: conversion.<br><br>
+            Di titik ini, yang kamu perlukan bukan “tools baru”, tapi:
+            <strong>cara kerja yang bisa diulang</strong> dari riset → copy → desain → publish —
+            sehingga setiap landing page yang kamu buat punya fondasi yang sama kuatnya.
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution / Desire intro -->
+    <section id="solution" aria-labelledby="solution-heading">
+      <div class="container">
+        <p class="section-label">D — Desire</p>
+        <h2 id="solution-heading" class="section-heading">Bayangkan Kalau Setiap Brief Landing Page Punya Jalur Eksekusi yang Jelas</h2>
+
+        <div class="solution-grid">
+          <div class="solution-copy" data-animate="fade-up">
+            <p>
+              Bayangkan kamu menerima brief produk baru. Alih-alih panik, kamu sudah punya
+              <strong>template prompt riset</strong>, <strong>struktur copy</strong>, dan
+              <strong>outline layout</strong> yang tinggal diisi dengan konteks brand tersebut.
+            </p>
+            <p>
+              Dalam 2–3 jam, kamu sudah punya:
+              hero section yang nyambung dengan pain audiensmu,
+              alur cerita yang mengarah ke CTA, plus layout yang siap dilempar ke builder apa pun —
+              tanpa corat-coret berlembar-lembar dulu.
+            </p>
+            <p>
+              Itulah yang dibahas di <strong>AI Websuite Class</strong> — bukan sekadar “cara pakai AI”,
+              tapi bagaimana menjadikan AI bagian dari workflow kerja digital marketer Indonesia:
+              dari ide sampai halaman live yang bisa kamu ukur performanya.
+            </p>
+          </div>
+
+          <aside class="solution-highlight-box" data-animate="fade-up">
+            <div class="solution-highlight-title">Apa itu AI Websuite Class?</div>
+            <div>
+              AI Websuite Class adalah e-course online yang memandu kamu
+              membangun <strong>workflow landing page & website berbasis AI</strong>,
+              mulai dari:
+            </div>
+            <ul class="guarantee-list" style="margin-top:0.45rem;">
+              <li><strong>Riset & mapping audiens</strong> dengan prompt yang spesifik konteks Indonesia.</li>
+              <li><strong>Copywriting terstruktur</strong> (bukan sekadar paragraf panjang yang susah dipakai).</li>
+              <li><strong>Desain layout & komponen</strong> yang mudah diimplementasi di web builder populer.</li>
+              <li><strong>Proses publish & cek kualitas</strong> supaya tidak berhenti di file Figma atau dokumen.</li>
+            </ul>
+            <div class="solution-future">
+              Setelah kelas, kamu akan:
+              <ul>
+                <li>Punya <strong>library prompt</strong> yang bisa kamu pakai ulang di setiap project.</li>
+                <li>Punya <strong>template landing page</strong> yang bisa kamu adaptasi ke niche berbeda.</li>
+                <li>Paham <strong>apa saja komponen wajib</strong> di landing page yang siap dialiri iklan.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features / Desire detail -->
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <p class="section-label">Workflow yang Kamu Pelajari</p>
+        <div class="feature-heading-row">
+          <h2 id="features-heading" class="section-heading">Dari Riset sampai Publish — Semua Dijelaskan Step by Step</h2>
+          <p class="feature-pill-text">
+            Fokus kelas ini sederhana: setelah selesai, kamu bisa duduk di depan laptop, buka AI,
+            dan tahu persis apa yang harus dilakukan menit demi menit sampai landing pagemu live.
+          </p>
+        </div>
+
+        <div class="feature-grid" aria-label="Fitur & manfaat utama">
+          <article class="feature-card" data-animate="fade-up">
+            <div class="feature-card-header">
+              <h3 class="feature-title">1. Riset & Strategi dengan AI</h3>
+              <span class="feature-tag">Foundation</span>
+            </div>
+            <p class="feature-desc">
+              Kita mulai dari pondasi: memahami audiens, offer, dan angle campaign
+              menggunakan kombinasi prompt dan template analisis yang konkret.
+            </p>
+            <ul class="feature-benefit-list">
+              <li><strong>Template prompt riset audiens</strong> → sehingga kamu tidak lagi bertanya “mulainya dari mana?” → artinya riset bisa diselesaikan dalam hitungan menit, bukan jam.</li>
+              <li><strong>Framework mapping pain–desire–objection</strong> → sehingga setiap kalimat di landing page ada alasannya → artinya copy terasa relevan, bukan sekadar puitis.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" data-animate="fade-up">
+            <div class="feature-card-header">
+              <h3 class="feature-title">2. Copywriting Landing Page dengan AI</h3>
+              <span class="feature-tag">Conversion</span>
+            </div>
+            <p class="feature-desc">
+              Kamu akan belajar memaksa AI menulis dengan struktur yang bisa langsung dipakai
+              ke landing page — bukan paragraf panjang tanpa arah.
+            </p>
+            <ul class="feature-benefit-list">
+              <li><strong>Prompt untuk hero, problem, proof, CTA</strong> → sehingga tiap section punya fokus jelas → artinya editing yang kamu lakukan tinggal fine-tuning, bukan rewrite total.</li>
+              <li><strong>Checklist copy siap-iklan</strong> → sehingga sebelum traffic masuk, kamu tahu apa yang sudah siap dan apa yang perlu diperbaiki → artinya budget iklan lebih terjaga.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" data-animate="fade-up">
+            <div class="feature-card-header">
+              <h3 class="feature-title">3. Desain Layout & Komponen</h3>
+              <span class="feature-tag">UI/UX</span>
+            </div>
+            <p class="feature-desc">
+              Kita tidak berhenti di copy. Kamu akan belajar menyusun layout yang bersih
+              dan mudah di-scan dengan guideline desain yang realistis untuk funnel berbayar.
+            </p>
+            <ul class="feature-benefit-list">
+              <li><strong>Blueprint layout untuk berbagai tipe offer</strong> → sehingga kamu tinggal pilih struktur yang paling cocok → artinya tidak lagi mulai dari canvas kosong.</li>
+              <li><strong>Prinsip visual hierarchy</strong> khusus landing page</strong> → sehingga elemen penting benar-benar terlihat → artinya klik ke CTA tidak hilang di tengah jalan.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" data-animate="fade-up">
+            <div class="feature-card-header">
+              <h3 class="feature-title">4. Implementasi ke Web Builder</h3>
+              <span class="feature-tag">Execution</span>
+            </div>
+            <p class="feature-desc">
+              Kamu akan melihat bagaimana copy dan layout diterjemahkan ke halaman nyata
+              di web builder (tanpa coding rumit).
+            </p>
+            <ul class="feature-benefit-list">
+              <li><strong>Demo step-by-step publish</strong> → sehingga kamu paham alur teknis dari domain sampai tracking dasar → artinya tidak lagi stuck di “nanti deh kalau ada developer”.</li>
+              <li><strong>Checklist pre-launch</strong> → sehingga sebelum traffic dialirkan, semua basic sudah beres → artinya data yang kamu baca bisa dipercaya.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" data-animate="fade-up">
+            <div class="feature-card-header">
+              <h3 class="feature-title">5. Template & Prompt Library</h3>
+              <span class="feature-tag">Assets</span>
+            </div>
+            <p class="feature-desc">
+              Semua yang kamu lihat di kelas — prompt, outline, checklist — bisa kamu unduh dan modifikasi
+              sesuai style agency atau brand kamu.
+            </p>
+            <ul class="feature-benefit-list">
+              <li><strong>Template landing page siap adaptasi</strong> → sehingga kamu bisa langsung pakai untuk niche berbeda → artinya setiap project baru lebih cepat start.</li>
+              <li><strong>Prompt bank untuk eksperimen A/B</strong> → sehingga kamu bisa generate beberapa versi section dengan cepat → artinya test copy jadi lebih ringan.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card" data-animate="fade-up">
+            <div class="feature-card-header">
+              <h3 class="feature-title">6. Komunitas & Support</h3>
+              <span class="feature-tag">Support</span>
+            </div>
+            <p class="feature-desc">
+              Belajar bareng orang yang juga pegang campaign, bukan sekadar kumpulan user AI yang hobi coba-coba tools.
+            </p>
+            <ul class="feature-benefit-list">
+              <li><strong>Grup diskusi aktif</strong> → sehingga kamu bisa share landing page dan dapat insight perbaikan → artinya kamu tidak perlu menebak-nebak sendirian.</li>
+              <li><strong>Update materi tanpa biaya tambahan</strong> → sehingga saat ada workflow baru yang lebih efektif, kamu ikut menikmati → artinya kelas ini tetap relevan jangka panjang.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing (Desire + Action primer) -->
+    <section id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <p class="section-label">Investasi & Akses</p>
+        <h2 id="pricing-heading" class="section-heading">Sekali Bayar, Akses Seumur Hidup + Update Materi</h2>
+
+        <div class="pricing-wrap" data-animate="fade-up">
+          <div class="pricing-left">
+            <p class="pricing-body">
+              Kamu tidak sedang membeli “video course sekali tonton”. Kamu sedang membangun
+              <strong>workflow kerja baru</strong> yang bisa dipakai ke semua landing page dan website yang kamu kerjakan
+              — entah untuk klien, agency, atau bisnis sendiri.
+            </p>
+            <div class="pricing-includes" aria-label="Yang kamu dapatkan">
+              <div class="pricing-include-item">
+                <div class="pricing-include-icon">✓</div>
+                <div><strong>Lifetime access seumur hidup</strong> ke semua modul video AI Websuite Class.</div>
+              </div>
+              <div class="pricing-include-item">
+                <div class="pricing-include-icon">✓</div>
+                <div><strong>LMS rapi dan mudah diakses</strong> — bisa diakses dari laptop maupun mobile.</div>
+              </div>
+              <div class="pricing-include-item">
+                <div class="pricing-include-icon">✓</div>
+                <div><strong>Template & prompt AI siap pakai</strong> untuk riset, copy, dan struktur halaman.</div>
+              </div>
+              <div class="pricing-include-item">
+                <div class="pricing-include-icon">✓</div>
+                <div><strong>Update materi gratis</strong> setiap ada workflow atau case study baru.</div>
+              </div>
+              <div class="pricing-include-item">
+                <div class="pricing-include-icon">✓</div>
+                <div><strong>Komunitas & support aktif</strong> untuk diskusi landing page, bukan cuma ngobrol tools.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="pricing-right" aria-label="Detail harga & CTA">
+            <div class="pricing-tag">Diskon launch batch</div>
+            <div class="pricing-main-row">
+              <div class="pricing-numbers">
+                <span class="pricing-normal">Harga normal: Rp 999.000</span>
+                <span class="pricing-promo">Rp 299.000<span>/ sekali bayar</span></span>
+              </div>
+              <div class="pricing-discount-chip">
+                <span>Hemat Rp 700.000</span>
+              </div>
+            </div>
+            <div class="pricing-cta">
+              <a href="#cta-final" class="btn btn-primary" style="width:100%;justify-content:center;">
+                <span>Ya, Saya Mau Punya Workflow AI Ini</span>
+              </a>
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20boleh%20minta%20rincian%20AI%20Websuite%20Class%20dan%20opsi%20pembayaran%3F" class="btn btn-outline" style="width:100%;justify-content:center;">
+                <span>Kirim Rincian Lengkap ke WhatsApp Saya</span>
+              </a>
+              <div class="pricing-sec-note">
+                Setelah pembayaran, kamu akan menerima email + WhatsApp berisi akses ke LMS,
+                link komunitas, dan semua file template yang bisa langsung kamu download.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials / Conviction -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <p class="section-label">C — Conviction</p>
+        <h2 id="testimonials-heading" class="section-heading">Sebelum Klik Beli, Pastikan Kelas Ini Memang Masuk Akal untuk Kamu</h2>
+
+        <div class="testimonials-wrapper">
+          <div data-animate="fade-up">
+            <p class="proof-note">
+              Objection yang paling sering muncul:
+            </p>
+            <ul class="guarantee-list" style="margin-top:0.35rem;">
+              <li>
+                <strong>“Saya belum jago copywriting dan desain, bisa ngikutin nggak?”</strong><br>
+                Kelas ini tidak mengasumsikan kamu sudah mahir. Kita mulai dari kerangka berpikir marketer
+                dan bagaimana menurunkannya ke prompt dan struktur halaman. Kamu tidak perlu background desain formal.
+              </li>
+              <li>
+                <strong>“Saya sudah pakai AI, apa bedanya?”</strong><br>
+                Fokus kita bukan fitur tools, tapi <em>cara kerja</em>. Banyak orang pakai AI sebagai “mesin ide”,
+                sedangkan di sini AI diposisikan sebagai “asisten eksekusi” yang mengerjakan bagian-bagian berulang
+                dalam proses pembuatan landing page.
+              </li>
+              <li>
+                <strong>“Kalau ke depan ada update AI baru, kelasnya langsung basi dong?”</strong><br>
+                Ini sebabnya kamu dapat update materi gratis. Saat ada workflow baru yang lebih efisien
+                atau contoh implementasi di tools lain, materi akan ditambah — tanpa biaya tambahan.
+              </li>
+            </ul>
+            <div class="stats-row" aria-label="Tempatkan angka social proof di sini">
+              <div class="stat-pill">
+                Sudah digunakan di <strong>[ISI ANGKA ASLI]</strong> brief landing page & website internal/klien.
+              </div>
+              <div class="stat-pill">
+                Rating kelas: <strong>[ISI ANGKA ASLI]/5</strong> dari peserta yang mengisi feedback.
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-grid" aria-label="Testimoni peserta">
+            <article class="testimonial-card" data-animate="fade-up">
+              <div class="testimonial-header">
+                <div class="testimonial-name-role">
+                  <div class="testimonial-name">[NAMA PESERTA]</div>
+                  <div class="testimonial-role">Digital marketer / Agency / Freelancer</div>
+                </div>
+                <div class="testimonial-badge">Hasil setelah implementasi</div>
+              </div>
+              <p>
+                [ISI TESTIMONI ASLI DI SINI — Contoh struktur:
+                “Dalam [X hari/minggu] setelah menerapkan workflow AI Websuite, saya bisa menyelesaikan
+                [jumlah] landing page untuk [tipe bisnis/klien] dan melihat perubahan di [metrik spesifik].”]
+              </p>
+              <p class="testimonial-placeholder">
+                → Ganti teks ini dengan hasil konkrit (mis. jumlah landing page yang selesai, waktu yang dihemat,
+                atau peningkatan konversi) agar calon peserta lain punya gambaran realistis.
+              </p>
+            </article>
+
+            <article class="testimonial-card" data-animate="fade-up">
+              <div class="testimonial-header">
+                <div class="testimonial-name-role">
+                  <div class="testimonial-name">[NAMA PESERTA]</div>
+                  <div class="testimonial-role">Pemilik bisnis / In-house marketer</div>
+                </div>
+                <div class="testimonial-badge">Tanpa background teknis</div>
+              </div>
+              <p>
+                [ISI TESTIMONI ASLI DI SINI — Contoh struktur:
+                “Saya tidak punya background desain/IT, tapi dengan contoh layout + prompt di kelas, saya bisa
+                publish landing page pertama saya untuk [produk/jasa] dan mulai mengalirkan traffic.”]
+              </p>
+              <p class="testimonial-placeholder">
+                → Cocok dipakai menjawab keberatan “saya bukan designer / bukan developer”.
+              </p>
+            </article>
+
+            <article class="testimonial-card" data-animate="fade-up">
+              <div class="testimonial-header">
+                <div class="testimonial-name-role">
+                  <div class="testimonial-name">[NAMA PESERTA]</div>
+                  <div class="testimonial-role">Performance marketer</div>
+                </div>
+                <div class="testimonial-badge">Fokus ke angka</div>
+              </div>
+              <p>
+                [ISI TESTIMONI ASLI DI SINI — Contoh struktur:
+                “Sebelum ikut, saya bikin 1 landing page bisa makan [X] hari. Setelah menerapkan template & prompt
+                dari kelas, 1 landing page bisa selesai dalam [X] jam dengan struktur data yang lebih rapi.”]
+              </p>
+              <p class="testimonial-placeholder">
+                → Testimoni seperti ini membantu meyakinkan mereka yang fokus ke efisiensi & output volume.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guarantee / Conviction -->
+    <section id="guarantee" aria-labelledby="guarantee-heading">
+      <div class="container">
+        <div class="guarantee-card" data-animate="fade-up">
+          <div>
+            <div class="guarantee-icon">✓</div>
+            <h2 id="guarantee-heading" class="guarantee-heading">Garansi Kelas Jelas & Bisa Diikuti</h2>
+            <p>
+              Tujuan utama AI Websuite Class adalah membuat kamu benar-benar bisa memetakan
+              dan mengeksekusi workflow AI untuk landing page & website. Karena itu, kami memberikan:
+            </p>
+            <ul class="guarantee-list">
+              <li><strong>Garansi 7 hari “kelas cocok”</strong> — kalau setelah menonton materi kamu merasa kelas ini sama sekali tidak relevan dengan pekerjaanmu sebagai digital marketer, kamu bisa mengajukan refund sesuai kebijakan yang kami jelaskan di dalam LMS.</li>
+              <li><strong>Akses bertahap, bukan overload</strong> — materi disusun per modul dengan contoh nyata, sehingga kamu bisa praktik per bagian tanpa harus menelan semuanya dalam satu duduk.</li>
+              <li><strong>Ruang tanya-jawab</strong> — kalau ada bagian workflow yang masih membingungkan, kamu bisa bertanya di komunitas atau sesi diskusi yang dijadwalkan.</li>
+            </ul>
+          </div>
+          <div>
+            <p><strong>Kenapa berani memberi garansi?</strong></p>
+            <p>
+              Karena konten di kelas ini bukan teori generik tentang AI,
+              tapi distilasi dari workflow yang benar-benar dipakai di project nyata:
+              dari landing page simple hingga mini website brand yang ditopang budget iklan.
+            </p>
+            <p class="guarantee-note">
+              Detail teknis cara klaim garansi, batas waktu, dan alur refund akan tertulis jelas
+              di halaman <em>Onboarding & Kebijakan</em> di dalam LMS — supaya tidak ada area abu-abu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA / Action -->
+    <section id="cta-final" aria-labelledby="cta-final-heading">
+      <div class="container">
+        <div class="cta-final-card" data-animate="fade-up">
+          <div>
+            <h2 id="cta-final-heading" class="cta-final-heading">Siap Punya Workflow AI yang Bisa Kamu Andalkan di Setiap Campaign?</h2>
+            <p class="cta-final-sub">
+              Kalau kamu sering pegang landing page, AI Websuite Class akan jadi “toolbelt” baru
+              yang menghemat jam kerja, mempermudah delegasi, dan bikin setiap halaman yang kamu buat
+              punya standar yang sama.
+            </p>
+            <div class="cta-final-benefits" aria-label="Ringkasan manfaat utama">
+              <span>
+                <span class="cta-final-bullet"></span>
+                <span>Bangun landing page & website lebih cepat, <strong>tanpa kehilangan kontrol strategi</strong>.</span>
+              </span>
+              <span>
+                <span class="cta-final-bullet"></span>
+                <span>Punya <strong>library prompt & template</strong> yang bisa dipakai ulang berkali-kali.</span>
+              </span>
+              <span>
+                <span class="cta-final-bullet"></span>
+                <span>Belajar bareng komunitas digital marketer yang juga serius soal funnel dan angka.</span>
+              </span>
+            </div>
+          </div>
+          <div class="cta-final-actions" aria-label="Aksi pendaftaran">
+            <div class="cta-final-buttons">
+              <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20daftar%20AI%20Websuite%20Class%20dengan%20harga%20promo%20Rp%20299.000" class="btn btn-whatsapp" style="flex:1;justify-content:center;">
+                <span class="btn-whatsapp-icon">WA</span>
+                <span>Amankan Akses via WhatsApp Sekarang</span>
+              </a>
+              <a href="#pricing" class="btn btn-outline" style="flex:1;justify-content:center;">
+                <span>Lihat Detail Paket & Metode Bayar</span>
+              </a>
+            </div>
+            <p class="cta-final-note">
+              Dengan <span class="cta-price-inline">Rp 299.000</span> sekali bayar,
+              kamu mendapatkan akses seumur hidup ke AI Websuite Class, semua file template & prompt,
+              plus update materi tanpa biaya tambahan.
+            </p>
+            <p class="cta-final-mini">
+              Klik tombol hijau untuk daftar lewat WhatsApp (kamu akan diarahkan ke chat otomatis),
+              isi data & kirim bukti pembayaran — akses LMS akan dikirim maksimal <strong>1×24 jam kerja</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="divider-line" aria-hidden="true"></div>
+      <div class="footer-grid">
+        <div class="footer-left">
+          <div style="display:flex;align-items:center;gap:0.55rem;">
+            <div class="logo" style="width:28px;height:28px;">
+              <img src="https://convertri.imgix.net/91fff2a5-ef8b-11e8-bb43-0602f87a6cd8%2Fff009ac2f63f2b1a3f4457f6ad1d7e975a29ee46%2F11.png" alt="Logo AI Websuite Class kecil">
+            </div>
+            <div>
+              <div style="font-size:0.86rem;font-weight:600;">AI Websuite Class</div>
+              <div style="font-size:0.77rem;color:var(--color-muted);">Kelas online workflow AI end-to-end untuk digital marketer Indonesia.</div>
+            </div>
+          </div>
+          <div class="footer-links" aria-label="Link penting">
+            <a href="#problem" class="footer-link">Kenapa kelas ini ada</a>
+            <a href="#features" class="footer-link">Isi materi</a>
+            <a href="#pricing" class="footer-link">Harga & akses</a>
+            <a href="#guarantee" class="footer-link">Garansi & kebijakan</a>
+          </div>
+          <div>© <span id="year"></span> AI Websuite Class. All rights reserved.</div>
+        </div>
+        <div class="footer-right">
+          <div class="footer-wa">
+            Butuh ngobrol dulu sebelum commit?<br>
+            Kirim context campaign atau bisnis kamu ke
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20diskusi%20apakah%20AI%20Websuite%20Class%20cocok%20untuk%20saya" target="_blank" rel="noopener">WhatsApp ini</a>,
+            kita bantu lihat apakah AI Websuite Class relevan untuk situasi kamu.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>(function () {
+    // Year in footer
+    var yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Reduced motion detection
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      document.body.classList.add('reduced-motion');
+    }
+
+    // Scroll reveal
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      var revealEls = [].slice.call(document.querySelectorAll('[data-animate]'));
+      revealEls.forEach(function (el) {
+        // initial state for reveal
+        el.classList.remove('is-visible');
+      });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.18
+      });
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    // Smooth scroll for internal anchors (enhancement)
+    document.addEventListener('click', function (e) {
+      var target = e.target.closest('a[href^="#"]');
+      if (!target) return;
+      var href = target.getAttribute('href');
+      if (href.length <= 1) return;
+      var id = href.slice(1);
+      var section = document.getElementById(id);
+      if (!section) return;
+
+      e.preventDefault();
+      if (prefersReduced) {
+        section.scrollIntoView();
+      } else {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  })();</script>
+</body>
+</html>
